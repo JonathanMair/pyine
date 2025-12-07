@@ -2,7 +2,7 @@
 name = "pyine"
 version = "0.1.0"
 description = "A Python wrapper for the Spanish National Statistics Institute (INE) API"
-authors = ["Your Name <your.email@example.com>"]
+authors = ["Jonathan Mair jonathan.mair@gmail.com"]
 license = "MIT"
 readme = "README.md"
 homepage = "https://github.com/yourusername/pyine"
