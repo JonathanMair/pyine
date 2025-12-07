@@ -1,13 +1,13 @@
-# pyine
+# inepandas
 
-[![PyPI version](https://badge.fury.io/py/pyine.svg)](https://badge.fury.io/py/pyine)
+[![PyPI version](https://badge.fury.io/py/inepandas.svg)](https://badge.fury.io/py/inepandas)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Tests](https://github.com/JonathanMair/pyine/actions/workflows/test.yml/badge.svg)](https://github.com/JonathanMair/pyine/actions/workflows/test.yml)
+[![Tests](https://github.com/JonathanMair/inepandas/actions/workflows/test.yml/badge.svg)](https://github.com/JonathanMair/inepandas/actions/workflows/test.yml)
 
 A Python wrapper for the Spanish National Statistics Institute (INE) API.
 
-**pyine** provides convenient access to all statistical data and metadata published by the [Instituto Nacional de Estadística (INE)](https://www.ine.es/) of Spain, returning data as pandas DataFrames for easy analysis.
+**inepandas** provides convenient access to all statistical data and metadata published by the [Instituto Nacional de Estadística (INE)](https://www.ine.es/) of Spain, returning data as pandas DataFrames for easy analysis.
 
 ## Features
 
@@ -21,30 +21,30 @@ A Python wrapper for the Spanish National Statistics Institute (INE) API.
 ## Installation
 
 ```bash
-pip install pyine
+pip install inepandas
 ```
 
 Or with Poetry:
 
 ```bash
-poetry add pyine
+poetry add inepandas
 ```
 
 ## Quick Start
 
 ```python
-import pyine
+import inepandas
 
 # Get all available statistical operations
-operations = pyine.get_operations()
+operations = inepandas.get_operations()
 print(operations.head())
 
 # Get data from the CPI (IPC) table - last 5 periods
-cpi_data = pyine.get_table_data(50902, nlast=5)
+cpi_data = inepandas.get_table_data(50902, nlast=5)
 print(cpi_data)
 
 # Get specific series data
-cpi_annual = pyine.get_series_data("IPC251856", nlast=12)
+cpi_annual = inepandas.get_series_data("IPC251856", nlast=12)
 print(cpi_annual)
 ```
 
@@ -55,43 +55,43 @@ print(cpi_annual)
 #### List Available Operations
 
 ```python
-import pyine
+import inepandas
 
 # Get all operations
-operations = pyine.get_operations()
+operations = inepandas.get_operations()
 
 # Filter by geographic scope (1=regional, 0=national)
-regional_ops = pyine.get_operations(geo=1)
+regional_ops = inepandas.get_operations(geo=1)
 
 # Get a specific operation
-ipc = pyine.get_operation("IPC")  # or use ID: get_operation(25)
+ipc = inepandas.get_operation("IPC")  # or use ID: get_operation(25)
 ```
 
 #### Explore Variables and Values
 
 ```python
 # Get all variables used in an operation
-variables = pyine.get_variables(operation="IPC")
+variables = inepandas.get_variables(operation="IPC")
 
 # Get possible values for a variable
-provinces = pyine.get_values(variable=115)  # Provinces
+provinces = inepandas.get_values(variable=115)  # Provinces
 
 # Get values for a variable within a specific operation
-ecoicop_groups = pyine.get_values(variable=762, operation="IPC")
+ecoicop_groups = inepandas.get_values(variable=762, operation="IPC")
 ```
 
 #### Find Tables
 
 ```python
 # Get all tables for an operation
-tables = pyine.get_tables("IPC")
+tables = inepandas.get_tables("IPC")
 print(tables[["Id", "Nombre"]])
 
 # Get table structure (selection groups)
-groups = pyine.get_table_groups(50902)
+groups = inepandas.get_table_groups(50902)
 
 # Get values for a specific group
-group_values = pyine.get_table_group_values(50902, 110889)
+group_values = inepandas.get_table_group_values(50902, 110889)
 ```
 
 ### Getting Data
@@ -100,17 +100,17 @@ group_values = pyine.get_table_group_values(50902, 110889)
 
 ```python
 # Get last N periods
-data = pyine.get_table_data(50902, nlast=5)
+data = inepandas.get_table_data(50902, nlast=5)
 
 # Get data for a date range
-data = pyine.get_table_data(
+data = inepandas.get_table_data(
     50902,
     date_start="2024/01/01",
     date_end="2024/12/31"
 )
 
 # Get data with filters
-data = pyine.get_table_data(
+data = inepandas.get_table_data(
     50913,  # CPI by region
     nlast=1,
     filters={70: 9027}  # Filter to Catalonia
@@ -121,10 +121,10 @@ data = pyine.get_table_data(
 
 ```python
 # Get last N data points for a series
-series = pyine.get_series_data("IPC251856", nlast=12)
+series = inepandas.get_series_data("IPC251856", nlast=12)
 
 # Get series data for a date range
-series = pyine.get_series_data(
+series = inepandas.get_series_data(
     "IPC251856",
     date_start="2023/01/01",
     date_end="2023/12/31"
@@ -137,7 +137,7 @@ For more complex queries, use `get_operation_data` with metadata filters:
 
 ```python
 # Get CPI monthly variation for Madrid province, all ECOICOP groups
-data = pyine.get_operation_data(
+data = inepandas.get_operation_data(
     "IPC",
     periodicity=1,      # Monthly
     nlast=1,
@@ -152,18 +152,18 @@ data = pyine.get_operation_data(
 For more control or to reuse connections:
 
 ```python
-from pyine import INEClient
+from inepandas import INEClient
 
 # Using context manager (recommended)
 with INEClient(language="EN") as client:
-    operations = pyine.get_operations(client=client)
-    tables = pyine.get_tables("IPC", client=client)
-    data = pyine.get_table_data(50902, nlast=5, client=client)
+    operations = inepandas.get_operations(client=client)
+    tables = inepandas.get_tables("IPC", client=client)
+    data = inepandas.get_table_data(50902, nlast=5, client=client)
 
 # Or manage manually
 client = INEClient(language="ES", timeout=60)
 try:
-    data = pyine.get_table_data(50902, client=client)
+    data = inepandas.get_table_data(50902, client=client)
 finally:
     client.close()
 ```
@@ -173,16 +173,16 @@ finally:
 The API supports Spanish (ES) and English (EN) responses:
 
 ```python
-from pyine import INEClient
+from inepandas import INEClient
 
 # Spanish (default)
 with INEClient(language="ES") as client:
-    ops = pyine.get_operations(client=client)
+    ops = inepandas.get_operations(client=client)
     print(ops["Nombre"].iloc[0])  # "Índice de Precios de Consumo (IPC)"
 
 # English
 with INEClient(language="EN") as client:
-    ops = pyine.get_operations(client=client)
+    ops = inepandas.get_operations(client=client)
     print(ops["Nombre"].iloc[0])  # "Consumer Price Index (CPI)"
 ```
 
@@ -228,7 +228,7 @@ with INEClient(language="EN") as client:
 ## Error Handling
 
 ```python
-from pyine import get_table_data, NotFoundError, APIError, RateLimitError
+from inepandas import get_table_data, NotFoundError, APIError, RateLimitError
 
 try:
     data = get_table_data(99999999)  # Invalid table ID
@@ -246,8 +246,8 @@ except APIError as e:
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/pyine.git
-cd pyine
+git clone https://github.com/yourusername/inepandas.git
+cd inepandas
 
 # Install dependencies
 poetry install
@@ -256,7 +256,7 @@ poetry install
 poetry run pytest
 
 # Run tests with coverage
-poetry run pytest --cov=pyine
+poetry run pytest --cov=inepandas
 
 # Run linting
 poetry run ruff check src tests
@@ -296,4 +296,4 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 - [INE API Documentation](https://www.ine.es/dyngs/DAB/index.htm?cid=1099)
 - [API Reference](https://www.ine.es/dyngs/DAB/index.htm?cid=1100)
-- [PyPI Package](https://pypi.org/project/pyine/)
+- [PyPI Package](https://pypi.org/project/inepandas/)

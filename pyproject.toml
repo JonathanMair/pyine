@@ -1,5 +1,5 @@
 [tool.poetry]
-name = "pyine"
+name = "inepandas"
 version = "0.1.0"
 description = "A Python wrapper for the Spanish National Statistics Institute (INE) API"
 authors = ["Jonathan Mair jonathan.mair@gmail.com"]
@@ -21,7 +21,7 @@ classifiers = [
     "Topic :: Software Development :: Libraries :: Python Modules",
     "Typing :: Typed",
 ]
-packages = [{include = "pyine", from = "src"}]
+packages = [{include = "inepandas", from = "src"}]
 
 [tool.poetry.dependencies]
 python = "^3.12"
@@ -68,7 +68,7 @@ ignore = [
 ]
 
 [tool.ruff.lint.isort]
-known-first-party = ["pyine"]
+known-first-party = ["inepandas"]
 
 [tool.mypy]
 python_version = "3.12"

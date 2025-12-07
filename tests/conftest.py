@@ -1,8 +1,8 @@
-"""Pytest configuration and fixtures for pyine tests."""
+"""Pytest configuration and fixtures for inepandas tests."""
 
 import pytest
 
-from pyine import INEClient
+from inepandas import INEClient
 
 
 @pytest.fixture

@@ -2,8 +2,8 @@
 
 import pytest
 
-from pyine import INEClient
-from pyine.exceptions import APIError
+from inepandas import INEClient
+from inepandas.exceptions import APIError
 
 
 class TestINEClientInit:
@@ -124,7 +124,7 @@ class TestINEClientIntegration:
     @pytest.mark.integration
     def test_not_found_error(self, client):
         """Test that invalid table ID raises NotFoundError."""
-        from pyine.exceptions import NotFoundError
+        from inepandas.exceptions import NotFoundError
 
         with pytest.raises((NotFoundError, APIError)):
             client.get("DATOS_TABLA", 99999999)

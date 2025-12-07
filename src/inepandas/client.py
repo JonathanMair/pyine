@@ -55,7 +55,7 @@ class INEClient:
         self._session.headers.update(
             {
                 "Accept": "application/json",
-                "User-Agent": "pyine/0.1.0",
+                "User-Agent": "inepandas/0.1.0",
             }
         )
 

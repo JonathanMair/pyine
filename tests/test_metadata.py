@@ -5,7 +5,7 @@ from unittest.mock import MagicMock, patch
 import pandas as pd
 import pytest
 
-from pyine import metadata
+from inepandas import metadata
 
 
 class TestGetOperations:

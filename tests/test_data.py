@@ -5,7 +5,7 @@ from unittest.mock import MagicMock, patch
 import pandas as pd
 import pytest
 
-from pyine import data
+from inepandas import data
 
 
 class TestParseDateParam:

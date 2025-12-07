@@ -1,28 +1,28 @@
 """
-pyine - A Python wrapper for the Spanish National Statistics Institute (INE) API.
+inepandas - A Python wrapper for the Spanish National Statistics Institute (INE) API.
 
 This package provides convenient access to all statistical data and metadata
 published by the Instituto Nacional de Estadística (INE) of Spain.
 
 Basic usage:
 
-    >>> import pyine
+    >>> import inepandas
     >>>
     >>> # Get available operations
-    >>> operations = pyine.get_operations()
+    >>> operations = inepandas.get_operations()
     >>>
     >>> # Get CPI data
-    >>> cpi = pyine.get_table_data(50902, nlast=5)
+    >>> cpi = inepandas.get_table_data(50902, nlast=5)
     >>>
     >>> # Get specific series
-    >>> series = pyine.get_series_data("IPC251856", nlast=12)
+    >>> series = inepandas.get_series_data("IPC251856", nlast=12)
 
 For more control, use the INEClient directly:
 
-    >>> from pyine import INEClient
+    >>> from inepandas import INEClient
     >>>
     >>> with INEClient(language="EN") as client:
-    ...     ops = pyine.get_operations(client=client)
+    ...     ops = inepandas.get_operations(client=client)
 """
 
 from .client import INEClient
