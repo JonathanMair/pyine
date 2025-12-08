@@ -50,6 +50,7 @@ datos_2024 = ine.get_table_data(50902, date_start="2024/01/01", date_end="2024/1
 
 ## Enlaces
 
+- [Documentación](https://yourusername.github.io/inepandas/)
 - [Documentación API INE](https://www.ine.es/dyngs/DAB/index.htm?cid=1099)
 - [Referencia API](https://www.ine.es/dyngs/DAB/index.htm?cid=1100)
 
@@ -117,6 +118,7 @@ data_2024 = ine.get_table_data(50902, date_start="2024/01/01", date_end="2024/12
 
 ## Links
 
+- [Documentation](https://yourusername.github.io/inepandas/)
 - [INE API Documentation](https://www.ine.es/dyngs/DAB/en/index.htm?cid=1099)
 - [API Reference](https://www.ine.es/dyngs/DAB/en/index.htm?cid=1100)
 
