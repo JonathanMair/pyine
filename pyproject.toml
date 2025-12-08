@@ -5,9 +5,9 @@ description = "A Python wrapper for the Spanish National Statistics Institute (I
 authors = ["Jonathan Mair jonathan.mair@gmail.com"]
 license = "MIT"
 readme = "README.md"
-homepage = "https://github.com/yourusername/pyine"
-repository = "https://github.com/yourusername/pyine"
-documentation = "https://github.com/yourusername/pyine#readme"
+homepage = "https://github.com/JonathanMair/inepandas"
+repository = "https://github.com/JonathanMair/inepandas"
+documentation = "https://jonathanmair.github.io/inepandas/inepandas.html"
 keywords = ["ine", "spain", "statistics", "api", "data", "pandas"]
 classifiers = [
     "Development Status :: 3 - Alpha",
